@@ -11,6 +11,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | 1 | A | c94a2e7 | Codex (Auto; người học xem diff trước khi nhận) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ sửa hàm phần A. Ba test A và bốn test ban đầu qua; 7 lỗi còn lại thuộc B/C/D chưa làm. Kiểm thêm `done === true`, status có khoảng trắng/khác hoa thường, status không hợp lệ và mảng kết quả mới đều đạt. |
 | 2 | B | d7841b1 | Codex (Auto; người học xem diff trước khi nhận) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Hai test B qua; 5 lỗi còn lại thuộc C/D. Kiểm thêm ngày hiện tại, assignee có khoảng trắng/trống, `done: 1`, hạn trống và `now` không hợp lệ đều đạt. Diff chỉ sửa tệp phần B. |
 | 3 | C | 659dd99 | Codex (Auto; người học xem diff trước khi nhận) | `src/tasks.js` | tests 14, pass 12, fail 2 | Giữ | Ba test C qua; hai lỗi còn lại thuộc phần D. Kiểm thêm tiêu đề trim, không chuỗi, rỗng, dài hơn 60 ký tự và việc danh sách gốc không bị đổi. Diff chỉ sửa tệp phần C. |
+| - | D | caedf3d | Codex (Auto; theo yêu cầu mới của người học) | `src/tabs.js` | tests 14, pass 14, fail 0 | Giữ | Hai test D qua; kiểm thêm tên thẻ có khoảng trắng/khác hoa thường, trạng thái không hợp lệ và số lượng dựa trên `done === true`. |
 
 ## Yêu cầu đã gửi
 
