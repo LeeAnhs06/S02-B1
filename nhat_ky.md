@@ -9,6 +9,7 @@ Mỗi lượt gửi yêu cầu cho agent (phần A, B, C) ghi một dòng; cột
 | Lượt | Phần | Commit trước khi giao | Chế độ | Tệp agent đổi | Kết quả npm test | Quyết định | Lý do và bằng chứng |
 |---|---|---|---|---|---|---|---|
 | 1 | A | c94a2e7 | Codex (Auto; người học xem diff trước khi nhận) | `src/filters.js` | tests 14, pass 7, fail 7 | Giữ | Diff chỉ sửa hàm phần A. Ba test A và bốn test ban đầu qua; 7 lỗi còn lại thuộc B/C/D chưa làm. Kiểm thêm `done === true`, status có khoảng trắng/khác hoa thường, status không hợp lệ và mảng kết quả mới đều đạt. |
+| 2 | B | d7841b1 | Codex (Auto; người học xem diff trước khi nhận) | `src/report.js` | tests 14, pass 9, fail 5 | Giữ | Hai test B qua; 5 lỗi còn lại thuộc C/D. Kiểm thêm ngày hiện tại, assignee có khoảng trắng/trống, `done: 1`, hạn trống và `now` không hợp lệ đều đạt. Diff chỉ sửa tệp phần B. |
 
 ## Yêu cầu đã gửi
 
@@ -17,3 +18,7 @@ Chép nguyên văn từng yêu cầu đã gửi cho agent, mỗi lượt một m
 ### Lượt 1
 
 Chỉ sửa `src/filters.js` để hoàn thiện `filterByStatus(tasks, status)`. `all` trả mọi việc; `active` trả việc chưa xong; `done` trả việc đã xong. Xác định đã xong chỉ bằng `done === true`. Chuẩn hóa status bằng cách bỏ khoảng trắng hai đầu và không phân biệt chữ hoa thường. Status khác ba giá trị trên, kể cả thiếu, `null` hoặc số, phải trả mọi việc mà không báo lỗi. Luôn trả mảng mới và giữ nguyên thứ tự. Không sửa tệp khác, không thêm gói.
+
+### Lượt 2
+
+Chỉ sửa `src/report.js` để hoàn thiện `countOverdueByAssignee(tasks, now)`. Chỉ tính việc chưa xong (`done !== true`) có due hợp lệ dạng `YYYY-MM-DD` trước ngày lịch địa phương của `now`; hạn hôm nay hoặc trống không tính. Gộp tên assignee sau khi bỏ khoảng trắng; tên thiếu/rỗng tính là `Chưa giao`. Chỉ trả các tên có số việc quá hạn; nếu không có thì trả `{}`. Nếu `now` không phải Date hợp lệ, ném `Error('Thời điểm không hợp lệ')`. Không đổi dữ liệu đầu vào, không sửa tệp khác, không thêm gói.
